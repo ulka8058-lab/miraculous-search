@@ -3,7 +3,7 @@ const CACHE = "miraculous-search-v2";
 const FILES = [
   "./",
   "./index.html",
-  "./miraculous_search_v2%20(2).html",
+"./app.html",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
