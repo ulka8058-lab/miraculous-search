@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -7,211 +8,635 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <title>Miraculous Search</title>
+
 <style>
-  :root { --red:#ed101b; --deep:#c90817; --ink:#111; --muted:#666; }
-  * { box-sizing:border-box; }
-  body {<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("Service Worker зарегистрирован"))
-      .catch(error => console.error(error));
-  });
+:root {
+  --red:#ed101b;
+  --deep:#c90817;
+  --ink:#111;
+  --muted:#666;
 }
-</script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js");
-  });
+
+* {
+  box-sizing:border-box;
 }
-</script>
-    margin:0; min-height:100vh; font-family:Arial, Helvetica, sans-serif;
-    color:#171717; background-color:var(--red);
-    background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22150%22%20height%3D%22150%22%20viewBox%3D%220%200%20150%20150%22%3E%3Cpath%20fill%3D%22%23090909%22%20d%3D%22M48%2056%20L43%2029%20Q42%2023%2049%2027%20L69%2042%20Q75%2040%2081%2042%20L101%2027%20Q108%2023%20107%2029%20L102%2056%20Q117%2067%20117%2086%20A42%2042%200%201%201%2033%2086%20Q33%2067%2048%2056Z%22/%3E%3C/svg%3E");
-    background-size:150px 150px; background-position:0 0;
-    position:relative;
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:Arial, Helvetica, sans-serif;
+  color:#171717;
+  background-color:var(--red);
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22150%22%20height%3D%22150%22%20viewBox%3D%220%200%20150%20150%22%3E%3Cpath%20fill%3D%22%23090909%22%20d%3D%22M48%2056%20L43%2029%20Q42%2023%2049%2027%20L69%2042%20Q75%2040%2081%2042%20L101%2027%20Q108%2023%20107%2029%20L102%2056%20Q117%2067%20117%2086%20A42%2042%200%201%201%2033%2086%20Q33%2067%2048%2056Z%22/%3E%3C/svg%3E");
+  background-size:150px 150px;
+  background-position:0 0;
+  position:relative;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  background:
+    conic-gradient(from 135deg at 50% 50%, transparent 0 25%, #090909 0 50%, transparent 0) 44px 42px/24px 24px,
+    conic-gradient(from 135deg at 50% 50%, transparent 0 25%, #090909 0 50%, transparent 0) 82px 42px/24px 24px;
+}
+
+.alert-banner {
+  position:fixed;
+  top:14px;
+  left:14px;
+  z-index:5;
+  max-width:min(310px,calc(100vw - 92px));
+  background:#171717;
+  color:#fff;
+  border:2px solid #fff;
+  border-radius:12px;
+  padding:10px 13px;
+  box-shadow:0 5px 18px rgba(0,0,0,.25);
+  font-size:12px;
+  line-height:1.35;
+  font-weight:700;
+}
+
+.alert-banner strong {
+  display:block;
+  color:#ffdf4d;
+  margin-bottom:3px;
+  letter-spacing:.5px;
+}
+
+.page {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  z-index:1;
+}
+
+header {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:8px;
+  padding:18px 22px;
+}
+
+.lang {
+  border:1px solid rgba(255,255,255,.7);
+  color:white;
+  background:rgba(0,0,0,.14);
+  border-radius:20px;
+  padding:8px 13px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+main {
+  width:min(720px, calc(100% - 32px));
+  margin:auto;
+  text-align:center;
+  padding:34px 0 80px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:10px;
+}
+
+.logo {
+  width:54px;
+  height:54px;
+  position:relative;
+  display:inline-block;
+}
+
+.logo .face {
+  position:absolute;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#101010;
+  left:9px;
+  top:15px;
+}
+
+.logo:before,
+.logo:after {
+  content:"";
+  position:absolute;
+  top:5px;
+  width:17px;
+  height:22px;
+  background:#101010;
+}
+
+.logo:before {
+  left:5px;
+  clip-path:polygon(0 0,100% 28%,72% 100%,20% 70%);
+}
+
+.logo:after {
+  right:5px;
+  clip-path:polygon(100% 0,80% 70%,28% 100%,0 28%);
+}
+
+h1 {
+  margin:0;
+  color:white;
+  font-size:clamp(34px,8vw,58px);
+  letter-spacing:-2px;
+  text-shadow:0 3px 0 rgba(0,0,0,.16);
+}
+
+.subtitle {
+  color:white;
+  font-size:12px;
+  letter-spacing:5px;
+  font-weight:700;
+  margin:0 0 30px;
+}
+
+.tagline {
+  color:#fff;
+  font-size:15px;
+  margin:0 0 22px;
+  text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+
+.search-wrap {
+  background:white;
+  border-radius:999px;
+  padding:7px 8px 7px 20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 10px 30px rgba(70,0,0,.24);
+}
+
+.search-icon {
+  color:#777;
+  font-size:21px;
+}
+
+input {
+  min-width:0;
+  flex:1;
+  border:0;
+  outline:0;
+  font-size:16px;
+  padding:12px 0;
+  color:#222;
+  background:transparent;
+}
+
+input::placeholder {
+  color:#888;
+}
+
+.search-btn {
+  border:0;
+  border-radius:999px;
+  background:#171717;
+  color:white;
+  font-weight:700;
+  padding:13px 20px;
+  cursor:pointer;
+}
+
+.search-btn:hover {
+  background:#333;
+}
+
+.hint {
+  color:white;
+  font-size:12px;
+  margin-top:16px;
+  text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+
+.result {
+  display:none;
+  text-align:left;
+  background:white;
+  margin:24px auto 0;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 10px 30px rgba(70,0,0,.2);
+}
+
+.result h2 {
+  margin:0 0 8px;
+  font-size:19px;
+}
+
+.result p {
+  margin:0;
+  line-height:1.5;
+  color:#444;
+}
+
+.result small {
+  display:block;
+  margin-top:12px;
+  color:#777;
+}
+
+.result-card {
+  padding:14px 0;
+  border-top:1px solid #eee;
+}
+
+.result-card:first-of-type {
+  border-top:0;
+}
+
+.result-card h3 {
+  margin:0 0 7px;
+  font-size:18px;
+}
+
+.result-card .kind {
+  color:#b20b1b;
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:7px;
+}
+
+.related {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+
+.related span {
+  background:#f3f3f3;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:12px;
+  color:#444;
+}
+
+footer {
+  text-align:center;
+  padding:18px;
+  color:rgba(255,255,255,.9);
+  font-size:11px;
+}
+
+@media(max-width:480px) {
+  .alert-banner {
+    top:10px;
+    left:10px;
+    max-width:calc(100vw - 90px);
+    font-size:11px;
   }
-  /* Small triangular ears turn each black dot into a cat-head motif. */
-  body:before {<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-    content:""; position:fixed; inset:0; pointer-events:none; opacity:1;
-    background:
-      conic-gradient(from 135deg at 50% 50%, transparent 0 25%, #090909 0 50%, transparent 0) 44px 42px/24px 24px,
-      conic-gradient(from 135deg at 50% 50%, transparent 0 25%, #090909 0 50%, transparent 0) 82px 42px/24px 24px;
-    /* The dots remain the dominant pattern; ears are added in the central icon below. */
-    opacity:0;
+
+  header {
+    padding:14px;
   }
-  .alert-banner { position:fixed; top:14px; left:14px; z-index:5; max-width:min(310px,calc(100vw - 92px)); background:#171717; color:#fff; border:2px solid #fff; border-radius:12px; padding:10px 13px; box-shadow:0 5px 18px rgba(0,0,0,.25); font-size:12px; line-height:1.35; font-weight:700; }
-  .alert-banner strong { display:block; color:#ffdf4d; margin-bottom:3px; letter-spacing:.5px; }
-  .page { min-height:100vh; display:flex; flex-direction:column; position:relative; z-index:1; }
-  header { display:flex; justify-content:flex-end; align-items:center; gap:8px; padding:18px 22px; }
-  .lang {
-    border:1px solid rgba(255,255,255,.7); color:white; background:rgba(0,0,0,.14);
-    border-radius:20px; padding:8px 13px; font-weight:700; cursor:pointer;
+
+  main {
+    padding-top:24px;
   }
-  main { width:min(720px, calc(100% - 32px)); margin:auto; text-align:center; padding:34px 0 80px; }
-  .brand { display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:10px; }
-  .logo { width:54px; height:54px; position:relative; display:inline-block; }
-  .logo .face { position:absolute; width:36px; height:36px; border-radius:50%; background:#101010; left:9px; top:15px; }
-  .logo:before,.logo:after { content:""; position:absolute; top:5px; width:17px; height:22px; background:#101010; }
-  .logo:before { left:5px; clip-path:polygon(0 0,100% 28%,72% 100%,20% 70%); }
-  .logo:after { right:5px; clip-path:polygon(100% 0,80% 70%,28% 100%,0 28%); }
-  h1 { margin:0; color:white; font-size:clamp(34px,8vw,58px); letter-spacing:-2px; text-shadow:0 3px 0 rgba(0,0,0,.16); }
-  .subtitle { color:white; font-size:12px; letter-spacing:5px; font-weight:700; margin:0 0 30px; }
-  .tagline { color:#fff; font-size:15px; margin:0 0 22px; text-shadow:0 1px 2px rgba(0,0,0,.25); }
-  .search-wrap { background:white; border-radius:999px; padding:7px 8px 7px 20px; display:flex; align-items:center; gap:10px; box-shadow:0 10px 30px rgba(70,0,0,.24); }
-  .search-icon { color:#777; font-size:21px; }
-  input { min-width:0; flex:1; border:0; outline:0; font-size:16px; padding:12px 0; color:#222; background:transparent; }
-  input::placeholder { color:#888; }
-  .search-btn { border:0; border-radius:999px; background:#171717; color:white; font-weight:700; padding:13px 20px; cursor:pointer; }
-  .search-btn:hover { background:#333; }
-  .hint { color:white; font-size:12px; margin-top:16px; text-shadow:0 1px 2px rgba(0,0,0,.25); }
-  .result { display:none; text-align:left; background:white; margin:24px auto 0; border-radius:18px; padding:20px; box-shadow:0 10px 30px rgba(70,0,0,.2); }
-  .result h2 { margin:0 0 8px; font-size:19px; }
-  .result p { margin:0; line-height:1.5; color:#444; }
-  .result small { display:block; margin-top:12px; color:#777; }
-  .result-card { padding:14px 0; border-top:1px solid #eee; }
-  .result-card:first-of-type { border-top:0; }
-  .result-card h3 { margin:0 0 7px; font-size:18px; }
-  .result-card .kind { color:#b20b1b; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:7px; }
-  .related { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
-  .related span { background:#f3f3f3; border-radius:20px; padding:6px 10px; font-size:12px; color:#444; }
-  footer { text-align:center; padding:18px; color:rgba(255,255,255,.9); font-size:11px; }
-  @media(max-width:480px) {
-    .alert-banner { top:10px; left:10px; max-width:calc(100vw - 90px); font-size:11px; }
-    header { padding:14px; }
-    main { padding-top:24px; }
-    .search-wrap { padding-left:15px; gap:7px; }
-    .search-btn { padding:12px 14px; }
-    input { font-size:14px; }
+
+  .search-wrap {
+    padding-left:15px;
+    gap:7px;
   }
+
+  .search-btn {
+    padding:12px 14px;
+  }
+
+  input {
+    font-size:14px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <div class="page">
-  <div class="alert-banner" role="status"><strong id="alertHeading">ВНИМАНИЕ</strong><span id="alertText">В городе был замечен новый суперзлодей!</span></div>
-  <header><button class="lang" id="lang" type="button">RU / EN</button></header>
+
+  <div class="alert-banner" role="status">
+    <strong id="alertHeading">ВНИМАНИЕ</strong>
+    <span id="alertText">В городе был замечен новый суперзлодей!</span>
+  </div>
+
+  <header>
+    <button class="lang" id="lang" type="button">RU / EN</button>
+  </header>
+
   <main>
     <div class="brand">
-      <span class="logo" aria-hidden="true"><span class="face"></span></span>
+      <span class="logo" aria-hidden="true">
+        <span class="face"></span>
+      </span>
       <h1>Miraculous</h1>
     </div>
+
     <p class="subtitle">SEARCH</p>
-    <p class="tagline" id="tagline">Ищи ответы во вселенной Miraculous</p>
+
+    <p class="tagline" id="tagline">
+      Ищи ответы во вселенной Miraculous
+    </p>
+
     <form class="search-wrap" id="searchForm">
       <span class="search-icon" aria-hidden="true">⌕</span>
-      <input id="query" autocomplete="off" placeholder="Например: Кто такая Леди Баг?" aria-label="Поисковый запрос">
-      <button class="search-btn" id="searchBtn" type="submit">Поиск</button>
+      <input
+        id="query"
+        autocomplete="off"
+        placeholder="Например: Кто такая Леди Баг?"
+        aria-label="Поисковый запрос"
+      >
+      <button class="search-btn" id="searchBtn" type="submit">
+        Поиск
+      </button>
     </form>
-    <p class="hint" id="hint">Фанатский поисковик по вселенной «Леди Баг и Супер-Кот»</p>
+
+    <p class="hint" id="hint">
+      Фанатский поисковик по вселенной «Леди Баг и Супер-Кот»
+    </p>
+
     <section class="result" id="result" aria-live="polite">
-      <h2 id="resultTitle"></h2><p id="resultText"></p><small id="resultSource"></small>
+      <h2 id="resultTitle"></h2>
+      <div id="resultText"></div>
+      <small id="resultSource"></small>
     </section>
   </main>
-  <footer>Фанатский проект. Не является официальным сайтом Miraculous.</footer>
+
+  <footer>
+    Фанатский проект. Не является официальным сайтом Miraculous.
+  </footer>
+
 </div>
+
 <script>
 const copy = {
  ru:{
-  tagline:"Ищи ответы во вселенной Miraculous",placeholder:"Например: Кто такая Леди Баг?",button:"Поиск",
+  tagline:"Ищи ответы во вселенной Miraculous",
+  placeholder:"Например: Кто такая Леди Баг?",
+  button:"Поиск",
   hint:"Фанатский поисковик по вселенной «Леди Баг и Супер-Кот»",
   empty:"Напиши имя персонажа или задай вопрос.",
   unknown:"Пока такого персонажа нет в нашей базе. Мы постепенно добавим больше героев, злодеев и других жителей Парижа.",
   source:"Miraculous Search · Фанатская база знаний",
-  people:"Персонаж", related:"Похожие запросы",
-  alertHeading:"ВНИМАНИЕ", alertText:"В городе был замечен новый суперзлодей!",
-  boxTitle:"Шкатулка талисманов", boxLocked:"Данные засекречены хранителем.", boxSource:"Miraculous Search · Доступ ограничен",
-  hawkmothTitle:"Бражник", hawkmothDesc:"Бражник — загадочный суперзлодей, который использует талисман Бабочки и акум, чтобы создавать суперзлодеев и противостоять героям Парижа.", secretLocked:"Дополнительные сведения о личности и секретах Бражника: доступ заблокирован хранителем."
+  people:"Персонаж",
+  related:"Похожие запросы",
+  alertHeading:"ВНИМАНИЕ",
+  alertText:"В городе был замечен новый суперзлодей!",
+  boxTitle:"Шкатулка талисманов",
+  boxLocked:"Данные засекречены хранителем.",
+  boxSource:"Miraculous Search · Доступ ограничен",
+  hawkmothTitle:"Бражник",
+  hawkmothDesc:"Бражник — загадочный суперзлодей, который использует талисман Бабочки и акум, чтобы создавать суперзлодеев и противостоять героям Парижа.",
+  secretLocked:"Дополнительные сведения о личности и секретах Бражника: доступ заблокирован хранителем."
  },
+
  en:{
-  tagline:"Find answers in the Miraculous universe",placeholder:"For example: Who is Ladybug?",button:"Search",
+  tagline:"Find answers in the Miraculous universe",
+  placeholder:"For example: Who is Ladybug?",
+  button:"Search",
   hint:"A fan-made search engine for the Miraculous universe",
   empty:"Enter a character's name or ask a question.",
   unknown:"This character is not in our database yet. We will gradually add more heroes, villains and other residents of Paris.",
   source:"Miraculous Search · Fan knowledge base",
-  people:"Character", related:"Related searches",
-  alertHeading:"WARNING", alertText:"A new supervillain has been spotted in the city!",
-  boxTitle:"Miraculous Box", boxLocked:"The data is classified by the Guardian.", boxSource:"Miraculous Search · Restricted access",
-  hawkmothTitle:"Hawk Moth", hawkmothDesc:"Hawk Moth is a mysterious supervillain who uses the Butterfly Miraculous and akumas to create supervillains and oppose Paris's heroes.", secretLocked:"Further information about Hawk Moth's identity and secrets: access blocked by the Guardian."
+  people:"Character",
+  related:"Related searches",
+  alertHeading:"WARNING",
+  alertText:"A new supervillain has been spotted in the city!",
+  boxTitle:"Miraculous Box",
+  boxLocked:"The data is classified by the Guardian.",
+  boxSource:"Miraculous Search · Restricted access",
+  hawkmothTitle:"Hawk Moth",
+  hawkmothDesc:"Hawk Moth is a mysterious supervillain who uses the Butterfly Miraculous and akumas to create supervillains and oppose Paris's heroes.",
+  secretLocked:"Further information about Hawk Moth's identity and secrets: access blocked by the Guardian."
  }
 };
+
 const characters = [
- {id:"marinette", names:["маринетт","маринетт дюпен чен","marinette","marinette dupain cheng"],
+ {
+  id:"marinette",
+  names:["маринетт","маринетт дюпен чен","marinette","marinette dupain cheng"],
   title:{ru:"Маринетт Дюпен-Чен",en:"Marinette Dupain-Cheng"},
-  desc:{ru:"Ученица школы «Франсуа Дюпон» в Париже. Добрая, творческая и увлечённая модой девушка. Она часто помогает друзьям и попадает в самые необычные ситуации.",
-       en:"A student at Collège Françoise Dupont in Paris. She is kind, creative and passionate about fashion, often helping her friends and finding herself in unusual situations."},
-  related:{ru:["Адриан Агрест","Аля Сезер","Тикки"],en:["Adrien Agreste","Alya Césaire","Tikki"]}},
- {id:"adrien", names:["адриан","адриан агрест","adrien","adrien agreste"],
+  desc:{
+   ru:"Ученица школы «Франсуа Дюпон» в Париже. Добрая, творческая и увлечённая модой девушка. Она часто помогает друзьям и попадает в самые необычные ситуации.",
+   en:"A student at Collège Françoise Dupont in Paris. She is kind, creative and passionate about fashion, often helping her friends and finding herself in unusual situations."
+  },
+  related:{
+   ru:["Адриан Агрест","Аля Сезер","Тикки"],
+   en:["Adrien Agreste","Alya Césaire","Tikki"]
+  }
+ },
+ {
+  id:"adrien",
+  names:["адриан","адриан агрест","adrien","adrien agreste"],
   title:{ru:"Адриан Агрест",en:"Adrien Agreste"},
-  desc:{ru:"Парижский школьник и модель. Он вежливый, добрый и старается самостоятельно принимать решения, несмотря на строгие правила дома.",
-       en:"A Parisian student and model. He is polite and kind, and tries to make his own choices despite the strict rules at home."},
-  related:{ru:["Маринетт Дюпен-Чен","Нино Лейф","Плагг"],en:["Marinette Dupain-Cheng","Nino Lahiffe","Plagg"]}},
- {id:"ladybug", names:["леди баг","ледибаг","леди-баг","ladybug","lady bug"],
+  desc:{
+   ru:"Парижский школьник и модель. Он вежливый, добрый и старается самостоятельно принимать решения, несмотря на строгие правила дома.",
+   en:"A Parisian student and model. He is polite and kind, and tries to make his own choices despite the strict rules at home."
+  },
+  related:{
+   ru:["Маринетт Дюпен-Чен","Нино Лейф","Плагг"],
+   en:["Marinette Dupain-Cheng","Nino Lahiffe","Plagg"]
+  }
+ },
+ {
+  id:"ladybug",
+  names:["леди баг","ледибаг","леди-баг","ladybug","lady bug"],
   title:{ru:"Леди Баг",en:"Ladybug"},
-  desc:{ru:"Супергероиня Парижа, которая защищает город от опасностей и акуматизированных злодеев. Её фирменные цвета — красный и чёрный. Её настоящая личность неизвестна широкой публике.",
-       en:"A superhero who protects Paris from danger and akumatized villains. Her signature colors are red and black. Her true identity is unknown to the general public."},
-  related:{ru:["Супер-Кот","Тикки","Чудесная шкатулка"],en:["Cat Noir","Tikki","Miraculous Box"]}},
- {id:"catnoir", names:["супер-кот","суперкот","кот нуар","кот-нуар","cat noir","catnoir"],
+  desc:{
+   ru:"Супергероиня Парижа, которая защищает город от опасностей и акуматизированных злодеев. Её фирменные цвета — красный и чёрный. Её настоящая личность неизвестна широкой публике.",
+   en:"A superhero who protects Paris from danger and akumatized villains. Her signature colors are red and black. Her true identity is unknown to the general public."
+  },
+  related:{
+   ru:["Супер-Кот","Тикки","Чудесная шкатулка"],
+   en:["Cat Noir","Tikki","Miraculous Box"]
+  }
+ },
+ {
+  id:"catnoir",
+  names:["супер-кот","суперкот","кот нуар","кот-нуар","cat noir","catnoir"],
   title:{ru:"Супер-Кот",en:"Cat Noir"},
-  desc:{ru:"Супергерой Парижа и напарник Леди Баг. Он известен своим чёрным костюмом, кошачьими чертами образа и чувством юмора. Его настоящая личность неизвестна широкой публике.",
-       en:"A superhero of Paris and Ladybug's partner. He is known for his black suit, cat-like look and sense of humor. His true identity is unknown to the general public."},
-  related:{ru:["Леди Баг","Плагг","Катаклизм"],en:["Ladybug","Plagg","Cataclysm"]}}
+  desc:{
+   ru:"Супергерой Парижа и напарник Леди Баг. Он известен своим чёрным костюмом, кошачьими чертами образа и чувством юмора. Его настоящая личность неизвестна широкой публике.",
+   en:"A superhero of Paris and Ladybug's partner. He is known for his black suit, cat-like look and sense of humor. His true identity is unknown to the general public."
+  },
+  related:{
+   ru:["Леди Баг","Плагг","Катаклизм"],
+   en:["Ladybug","Plagg","Cataclysm"]
+  }
+ }
 ];
-let language="ru";
-const $=id=>document.getElementById(id);
-function updateLanguage(){
- const t=copy[language]; $("alertHeading").textContent=t.alertHeading; $("alertText").textContent=t.alertText; $("tagline").textContent=t.tagline; $("query").placeholder=t.placeholder;
- $("searchBtn").textContent=t.button; $("hint").textContent=t.hint;
- $("lang").textContent=language==="ru"?"RU · EN":"EN · RU";
- document.documentElement.lang=language;
+
+let language = "ru";
+
+const $ = id => document.getElementById(id);
+
+function updateLanguage() {
+ const t = copy[language];
+
+ $("alertHeading").textContent = t.alertHeading;
+ $("alertText").textContent = t.alertText;
+ $("tagline").textContent = t.tagline;
+ $("query").placeholder = t.placeholder;
+ $("searchBtn").textContent = t.button;
+ $("hint").textContent = t.hint;
+ $("lang").textContent = language === "ru" ? "RU · EN" : "EN · RU";
+
+ document.documentElement.lang = language;
 }
-function normalize(value){return value.toLocaleLowerCase().replace(/[ё]/g,"е").replace(/[’']/g,"").replace(/[^a-zа-я0-9\s-]/gi," ").replace(/\s+/g," ").trim();}
-function searchCharacters(query){
- const q=normalize(query);
- if(!q) return [];
- return characters.filter(person=>{
-   const haystack=[...person.names,person.title.ru,person.title.en].map(normalize);
-   return haystack.some(name=>name===q || name.includes(q) || q.includes(name));
+
+function normalize(value) {
+ return value
+  .toLocaleLowerCase()
+  .replace(/[ё]/g,"е")
+  .replace(/[’']/g,"")
+  .replace(/[^a-zа-я0-9\s-]/gi," ")
+  .replace(/\s+/g," ")
+  .trim();
+}
+
+function searchCharacters(query) {
+ const q = normalize(query);
+
+ if (!q) return [];
+
+ return characters.filter(person => {
+  const haystack = [
+   ...person.names,
+   person.title.ru,
+   person.title.en
+  ].map(normalize);
+
+  return haystack.some(name =>
+   name === q || name.includes(q) || q.includes(name)
+  );
  });
 }
-function renderResults(query){
- const t=copy[language], box=$("result");
- box.style.display="block";
- if(!query){
-  $("resultTitle").textContent=t.empty; $("resultText").textContent=""; $("resultSource").textContent=t.source; return;
- }
- const q=normalize(query);
- const boxTerms=["шкатулк","талисман","miraculous box","miraculous box","miraculous case"];
- if(boxTerms.some(term=>q.includes(normalize(term)))){
-  $("resultTitle").textContent=t.boxTitle;
-  $("resultText").textContent=t.boxLocked;
-  $("resultSource").textContent=t.boxSource;
+
+function renderResults(query) {
+ const t = copy[language];
+ const box = $("result");
+
+ box.style.display = "block";
+
+ if (!query) {
+  $("resultTitle").textContent = t.empty;
+  $("resultText").textContent = "";
+  $("resultSource").textContent = t.source;
   return;
  }
- const hawkTerms=["бражник","hawk moth","hawkmoth","shadow moth","shadowmoth"];
- if(hawkTerms.some(term=>q.includes(normalize(term)))){
-  $("resultTitle").textContent=t.hawkmothTitle;
-  $("resultText").innerHTML=`<p>${t.hawkmothDesc}</p><p style="margin-top:12px;padding-top:12px;border-top:1px solid #eee"><strong>${t.secretLocked}</strong></p>`;
-  $("resultSource").textContent=t.source;
+
+ const q = normalize(query);
+
+ const boxTerms = [
+  "шкатулк",
+  "талисман",
+  "miraculous box",
+  "miraculous case"
+ ];
+
+ if (boxTerms.some(term => q.includes(normalize(term)))) {
+  $("resultTitle").textContent = t.boxTitle;
+  $("resultText").textContent = t.boxLocked;
+  $("resultSource").textContent = t.boxSource;
   return;
  }
- const found=searchCharacters(query);
- $("resultTitle").textContent=query;
- if(!found.length){
-  $("resultText").textContent=t.unknown; $("resultSource").textContent=t.source; return;
+
+ const hawkTerms = [
+  "бражник",
+  "hawk moth",
+  "hawkmoth",
+  "shadow moth",
+  "shadowmoth"
+ ];
+
+ if (hawkTerms.some(term => q.includes(normalize(term)))) {
+  $("resultTitle").textContent = t.hawkmothTitle;
+
+  $("resultText").innerHTML = `
+   <p>${t.hawkmothDesc}</p>
+   <p style="margin-top:12px;padding-top:12px;border-top:1px solid #eee">
+    <strong>${t.secretLocked}</strong>
+   </p>
+  `;
+
+  $("resultSource").textContent = t.source;
+  return;
  }
- $("resultText").innerHTML=found.map(person=>{
-  const title=person.title[language], desc=person.desc[language];
-  const related=person.related[language].map(item=>`<span>${item}</span>`).join("");
-  return `<article class="result-card"><div class="kind">${t.people}</div><h3>${title}</h3><p>${desc}</p><div class="related"><strong style="font-size:12px;align-self:center">${t.related}:</strong>${related}</div></article>`;
+
+ const found = searchCharacters(query);
+
+ $("resultTitle").textContent = query;
+
+ if (!found.length) {
+  $("resultText").textContent = t.unknown;
+  $("resultSource").textContent = t.source;
+  return;
+ }
+
+ $("resultText").innerHTML = found.map(person => {
+  const title = person.title[language];
+  const desc = person.desc[language];
+
+  const related = person.related[language]
+   .map(item => `<span>${item}</span>`)
+   .join("");
+
+  return `
+   <article class="result-card">
+    <div class="kind">${t.people}</div>
+    <h3>${title}</h3>
+    <p>${desc}</p>
+    <div class="related">
+     <strong style="font-size:12px;align-self:center">
+      ${t.related}:
+     </strong>
+     ${related}
+    </div>
+   </article>
+  `;
  }).join("");
- $("resultSource").textContent=t.source;
+
+ $("resultSource").textContent = t.source;
 }
-$("lang").addEventListener("click",()=>{language=language==="ru"?"en":"ru";updateLanguage();if($("result").style.display==="block")renderResults($("query").value.trim());});
-$("searchForm").addEventListener("submit",e=>{
- e.preventDefault(); renderResults($("query").value.trim());
+
+$("lang").addEventListener("click", () => {
+ language = language === "ru" ? "en" : "ru";
+ updateLanguage();
+
+ if ($("result").style.display === "block") {
+  renderResults($("query").value.trim());
+ }
 });
+
+$("searchForm").addEventListener("submit", event => {
+ event.preventDefault();
+ renderResults($("query").value.trim());
+});
+
 updateLanguage();
 </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", () => {
+  navigator.serviceWorker.register("./sw.js")
+   .catch(error => console.error("Service Worker error:", error));
+ });
+}
+</script>
+
 </body>
 </html>
