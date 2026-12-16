@@ -3,11 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ed101b">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+
 <title>Miraculous Search</title>
 </head>
 <body>
+
 <script>
-window.location.replace("miraculous_search_v2%20(2).html");
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
+
+window.location.replace("./miraculous_search_v2%20(2).html");
 </script>
+
 </body>
 </html>
