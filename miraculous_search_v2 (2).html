@@ -8,7 +8,13 @@
 <style>
   :root { --red:#ed101b; --deep:#c90817; --ink:#111; --muted:#666; }
   * { box-sizing:border-box; }
-  body {
+  body {<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
     margin:0; min-height:100vh; font-family:Arial, Helvetica, sans-serif;
     color:#171717; background-color:var(--red);
     background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22150%22%20height%3D%22150%22%20viewBox%3D%220%200%20150%20150%22%3E%3Cpath%20fill%3D%22%23090909%22%20d%3D%22M48%2056%20L43%2029%20Q42%2023%2049%2027%20L69%2042%20Q75%2040%2081%2042%20L101%2027%20Q108%2023%20107%2029%20L102%2056%20Q117%2067%20117%2086%20A42%2042%200%201%201%2033%2086%20Q33%2067%2048%2056Z%22/%3E%3C/svg%3E");
@@ -16,7 +22,8 @@
     position:relative;
   }
   /* Small triangular ears turn each black dot into a cat-head motif. */
-  body:before {
+  body:before {<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
     content:""; position:fixed; inset:0; pointer-events:none; opacity:1;
     background:
       conic-gradient(from 135deg at 50% 50%, transparent 0 25%, #090909 0 50%, transparent 0) 44px 42px/24px 24px,
