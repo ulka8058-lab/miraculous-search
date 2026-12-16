@@ -3,9 +3,10 @@
   "short_name": "Miraculous",
   "description": "Fan-made search engine for the Miraculous universe",
   "lang": "ru",
-  "start_url": "./",
+  "start_url": "./miraculous_search_v2%20(2).html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ed101b",
   "theme_color": "#ed101b",
   "icons": [
