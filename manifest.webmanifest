@@ -2,8 +2,8 @@
   "name": "Miraculous Search",
   "short_name": "Miraculous",
   "description": "Fan-made search engine for the Miraculous universe",
-  "lang": "ru",
-  "start_url": "./miraculous_search_v2%20(2).html",
+  "lang": "ru"
+  "start_url": "./
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
